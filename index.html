@@ -1,0 +1,616 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student ID Card Generator</title>
+
+<!-- PNG Download Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #eef3fb;
+    color: #172554;
+    padding: 30px 15px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.heading h1 {
+    font-size: 30px;
+    color: #102b60;
+}
+
+.heading p {
+    color: #64748b;
+    margin-top: 8px;
+}
+
+.main {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 45px;
+    flex-wrap: wrap;
+}
+
+/* FORM */
+
+.form-box {
+    background: white;
+    width: 370px;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px #142b5515;
+}
+
+.form-box h2 {
+    margin-bottom: 20px;
+    font-size: 21px;
+}
+
+.form-box label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 13px 0 6px;
+    color: #334155;
+}
+
+.form-box input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-box input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px #2563eb18;
+}
+
+.btn {
+    width: 100%;
+    padding: 13px;
+    margin-top: 13px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    color: white;
+    background: #2563eb;
+    transition: .2s;
+}
+
+.btn:hover {
+    background: #1d4ed8;
+}
+
+.download {
+    background: #059669;
+}
+
+.download:hover {
+    background: #047857;
+}
+
+.print {
+    background: #172554;
+}
+
+/* CARD */
+
+.preview-area {
+    text-align: center;
+}
+
+.preview-area h2 {
+    margin-bottom: 20px;
+}
+
+.id-card {
+    width: 340px;
+    height: 550px;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 15px 40px #142b5530;
+    border: 1px solid #dbeafe;
+}
+
+.card-header {
+    height: 175px;
+    background: linear-gradient(145deg, #071c49, #1648a5, #2563eb);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    position: relative;
+}
+
+.logo {
+    width: 48px;
+    height: 48px;
+    border: 2px solid #ffffffaa;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: auto auto 10px;
+    font-size: 23px;
+}
+
+.card-header h2 {
+    font-size: 17px;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+}
+
+.card-header p {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #dbeafe;
+}
+
+.card-photo {
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    border: 5px solid white;
+    object-fit: cover;
+    position: absolute;
+    top: 118px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #dbeafe;
+    z-index: 2;
+}
+
+.card-body {
+    padding: 78px 22px 10px;
+    text-align: center;
+}
+
+.student-name {
+    color: #102b60;
+    font-size: 22px;
+    font-weight: 800;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+.student-label {
+    color: #2563eb;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 5px;
+    font-weight: bold;
+}
+
+.line {
+    height: 2px;
+    width: 65px;
+    background: #2563eb;
+    margin: 15px auto;
+}
+
+.info {
+    text-align: left;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 0;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 11px;
+}
+
+.info-row strong {
+    color: #1e3a8a;
+    flex-shrink: 0;
+}
+
+.info-row span {
+    color: #475569;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.card-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    padding: 13px;
+    background: #102b60;
+    color: white;
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.card-footer small {
+    display: block;
+    margin-top: 5px;
+    color: #bfdbfe;
+    font-size: 9px;
+}
+
+.sample {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    font-size: 8px;
+    background: #ffffff30;
+    padding: 5px 8px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+}
+
+@media(max-width: 450px) {
+    .form-box {
+        width: 100%;
+    }
+
+    .id-card {
+        transform: scale(.92);
+        transform-origin: top center;
+        margin-bottom: -44px;
+    }
+}
+
+@media print {
+    @page {
+        size: 90mm 145mm;
+        margin: 0;
+    }
+
+    body {
+        padding: 0;
+        background: white;
+    }
+
+    .heading, .form-box, .preview-area > h2 {
+        display: none !important;
+    }
+
+    .main, .preview-area {
+        display: block;
+        margin: 0;
+        padding: 0;
+    }
+
+    .id-card {
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        margin: 0;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="heading">
+    <h1>Student ID Card Generator</h1>
+    <p>Create your professional student identity card</p>
+</div>
+
+<div class="main">
+
+<!-- INPUT FORM -->
+
+<div class="form-box">
+
+<h2>Student Information</h2>
+
+<label>College / University Name</label>
+<input id="college" placeholder="Enter college name">
+
+<label>Student Full Name</label>
+<input id="name" placeholder="Enter full name">
+
+<label>Roll Number</label>
+<input id="roll" placeholder="Enter roll number">
+
+<label>Course</label>
+<input id="course" placeholder="B.Tech">
+
+<label>Branch / Department</label>
+<input id="branch" placeholder="Computer Science">
+
+<label>Semester / Year</label>
+<input id="semester" placeholder="3rd Semester">
+
+<label>Phone Number</label>
+<input id="phone" placeholder="Enter phone number">
+
+<label>Email Address</label>
+<input id="email" placeholder="Enter email">
+
+<label>Session</label>
+<input id="session" placeholder="2026 - 2030">
+
+<label>Valid Until</label>
+<input id="validity" type="date">
+
+<label>Upload Student Photo</label>
+<input id="photo" type="file" accept="image/*">
+
+<label>College Logo (Optional)</label>
+<input id="logoUpload" type="file" accept="image/*">
+
+<button class="btn" onclick="generateID()">
+    Generate ID Card
+</button>
+
+<button class="btn download" onclick="downloadCard()">
+    Download ID Card PNG
+</button>
+
+<button class="btn print" onclick="printCard()">
+    Print ID Card
+</button>
+
+</div>
+
+<!-- ID CARD PREVIEW -->
+
+<div class="preview-area">
+
+<h2>Live ID Card Preview</h2>
+
+<div class="id-card" id="idCard">
+
+<div class="card-header">
+
+<div class="sample">PERSONAL DESIGN</div>
+
+<div class="logo" id="cardLogo">🎓</div>
+
+<h2 id="outCollege">YOUR COLLEGE NAME</h2>
+
+<p>STUDENT IDENTITY CARD</p>
+
+</div>
+
+<img id="outPhoto"
+class="card-photo"
+src="https://placehold.co/200x200/e2e8f0/1e3a8a?text=PHOTO"
+alt="Student Photo">
+
+<div class="card-body">
+
+<div class="student-name" id="outName">
+YOUR NAME
+</div>
+
+<div class="student-label">
+STUDENT
+</div>
+
+<div class="line"></div>
+
+<div class="info">
+
+<div class="info-row">
+<strong>Roll Number</strong>
+<span id="outRoll">000000</span>
+</div>
+
+<div class="info-row">
+<strong>Course</strong>
+<span id="outCourse">B.Tech</span>
+</div>
+
+<div class="info-row">
+<strong>Department</strong>
+<span id="outBranch">Computer Science</span>
+</div>
+
+<div class="info-row">
+<strong>Semester</strong>
+<span id="outSemester">3rd Semester</span>
+</div>
+
+<div class="info-row">
+<strong>Phone</strong>
+<span id="outPhone">0000000000</span>
+</div>
+
+<div class="info-row">
+<strong>Email</strong>
+<span id="outEmail">student@email.com</span>
+</div>
+
+<div class="info-row">
+<strong>Valid Until</strong>
+<span id="outValidity">DD-MM-YYYY</span>
+</div>
+
+<div class="info-row">
+<strong>Session</strong>
+<span id="outSession">2026 - 2030</span>
+</div>
+
+</div>
+</div>
+
+<div class="card-footer">
+STUDENT IDENTITY CARD
+<small id="outID">ID: STU-000000</small>
+</div>
+
+</div>
+</div>
+</div>
+
+<script>
+
+// LIVE PREVIEW
+
+const fields = {
+    college: "outCollege",
+    name: "outName",
+    roll: "outRoll",
+    course: "outCourse",
+    branch: "outBranch",
+    semester: "outSemester",
+    phone: "outPhone",
+    email: "outEmail",
+    session: "outSession"
+};
+
+Object.entries(fields).forEach(([input, output]) => {
+    document.getElementById(input).addEventListener("input", () => {
+        document.getElementById(output).textContent =
+        document.getElementById(input).value ||
+        document.getElementById(input).placeholder;
+    });
+});
+
+// DATE FORMAT
+
+document.getElementById("validity").addEventListener("input", function() {
+    document.getElementById("outValidity").textContent =
+        this.value ? new Date(this.value + "T00:00:00")
+        .toLocaleDateString("en-IN") : "DD-MM-YYYY";
+});
+
+// PHOTO UPLOAD
+
+document.getElementById("photo").addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select a valid image.");
+        this.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+        document.getElementById("outPhoto").src = e.target.result;
+    };
+
+    reader.readAsDataURL(file);
+});
+
+// LOGO UPLOAD
+
+document.getElementById("logoUpload").addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please select a valid logo.");
+        this.value = "";
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+        const logo = document.getElementById("cardLogo");
+        logo.innerHTML = "";
+        const img = document.createElement("img");
+        img.src = e.target.result;
+        img.style.width = "100%";
+        img.style.height = "100%";
+        img.style.objectFit = "contain";
+        img.style.borderRadius = "50%";
+        logo.appendChild(img);
+    };
+
+    reader.readAsDataURL(file);
+});
+
+// GENERATE ID
+
+function generateID() {
+
+    let roll = document.getElementById("roll").value;
+
+    if (!document.getElementById("name").value) {
+        alert("Please enter student name.");
+        return;
+    }
+
+    if (!roll) {
+        roll = Math.floor(100000 + Math.random() * 900000);
+        document.getElementById("roll").value = roll;
+        document.getElementById("outRoll").textContent = roll;
+    }
+
+    document.getElementById("outID").textContent =
+        "ID: STU-" + roll;
+
+    alert("Your Student ID Card is ready!");
+}
+
+// DOWNLOAD PNG
+
+async function downloadCard() {
+
+    const card = document.getElementById("idCard");
+
+    if (typeof html2canvas === "undefined") {
+        alert("Download library could not load. Check your internet connection.");
+        return;
+    }
+
+    try {
+        const canvas = await html2canvas(card, {
+            scale: 3,
+            backgroundColor: "#ffffff",
+            useCORS: true
+        });
+
+        const link = document.createElement("a");
+
+        link.download = "Student-ID-Card.png";
+        link.href = canvas.toDataURL("image/png");
+
+        link.click();
+
+    } catch(error) {
+        alert("Unable to download. Please try again.");
+        console.error(error);
+    }
+}
+
+// PRINT
+
+function printCard() {
+    window.print();
+}
+
+</script>
+
+</body>
+</html>
